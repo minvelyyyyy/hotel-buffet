@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>12월 호텔 뷔페 할인 비교기</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --card-muted: #f1f3f6;
+      --text: #111827;
+      --text-sub: #6b7280;
+      --border: #e5e7eb;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --accent-text: #0f766e;
+      --save: #e11d48;
+      --save-soft: #ffe4e6;
+      --shadow: 0 2px 10px rgba(17, 24, 39, 0.05);
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --card: #181b22;
+        --card-muted: #222631;
+        --text: #f3f4f6;
+        --text-sub: #9ca3af;
+        --border: #2a2f3c;
+        --accent: #14b8a6;
+        --accent-soft: rgba(20, 184, 166, 0.16);
+        --accent-text: #2dd4bf;
+        --save: #fb7185;
+        --save-soft: rgba(251, 113, 133, 0.16);
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 820px) {
+      .layout {
+        grid-template-columns: 320px 1fr;
+        align-items: start;
+      }
+      .controls {
+        position: sticky;
+        top: 16px;
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .ctrl-group {
+      margin-bottom: 14px;
+    }
+    .ctrl-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .ctrl-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card-muted);
+      border-radius: 12px;
+      padding: 6px 8px;
+    }
+
+    .step-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-btn:active { transform: scale(0.96); }
+
+    .step-val {
+      font-size: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .select {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--card-muted);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .note-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--card-muted);
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 2px;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .region {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .hotel-name {
+      margin: 4px 0 2px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .perk {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .disc-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--save);
+      background: var(--save-soft);
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-box {
+      background: var(--card-muted);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .orig {
+      text-decoration: line-through;
+    }
+
+    .final-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 4px;
+    }
+
+    .final-label {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .final-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .save-line {
+      margin-top: 3px;
+      text-align: right;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--save);
+    }
+
+    .footer-actions {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .btn-link.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="badge">🍽️ 12/1~12/6 네이버 예약N예약 뷔페 주간</div>
+      <h1>12월 호텔 뷔페 할인 비교기</h1>
+      <p class="sub">인원과 보유 쿠폰을 고르면 실제 결제 예상가와 총 절약 금액을 바로 계산해요.</p>
+    </header>
+
+    <div class="layout">
+      <aside class="panel controls">
+        <div class="ctrl-group">
+          <span class="ctrl-label">방문 인원</span>
+          <div class="stepper">
+            <button class="step-btn" id="minusBtn" aria-label="인원 줄이기">−</button>
+            <span class="step-val" id="peopleVal">2명</span>
+            <button class="step-btn" id="plusBtn" aria-label="인원 늘리기">+</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-label">적용할 쿠폰 (네이버페이 결제 시)</span>
+          <select class="select" id="couponSelect">
+            <option value="none">쿠폰 미적용 (단독 할인가만)</option>
+            <option value="10k">1만원 할인 (7만원 이상)</option>
+            <option value="5k">5천원 할인 (4만원 이상)</option>
+            <option value="50p">50% 할인 (4만원 이상, 최대 2만원)</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-label">지역 필터</span>
+          <div class="chips" id="regionChips">
+            <button class="chip active" data-region="all">전체</button>
+            <button class="chip" data-region="서울">서울</button>
+            <button class="chip" data-region="인천">인천</button>
+            <button class="chip" data-region="경기">경기</button>
+            <button class="chip" data-region="제주">제주</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-label">정렬</span>
+          <select class="select" id="sortSelect">
+            <option value="discount">할인율 높은 순</option>
+            <option value="priceAsc">최종 금액 낮은 순</option>
+            <option value="saveDesc">총 절약액 큰 순</option>
+          </select>
+        </div>
+
+        <div class="note-box">
+          호텔·패키지 업종으로 분류된 상품은 쿠폰이 제외될 수 있어요. 결제 전 상세페이지에서 적용 가능 여부를 확인하세요.
+        </div>
+      </aside>
+
+      <main>
+        <div class="summary-bar">
+          <span id="countText">총 9곳</span>
+          <span id="condText">2명 기준</span>
+        </div>
+        <div class="grid" id="hotelGrid"></div>
+
+        <div class="footer-actions">
+          <a class="btn-link primary" href="https://m.blog.naver.com/lovelymj0377/224499438824">짱구베프 블로그 원문 보기</a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const HOTELS = [
+      { name: "메종 글래드 제주 삼다정", region: "제주", orig: 236000, sale: 185200, perk: "제주 특급 라이브 뷔페" },
+      { name: "라이즈호텔 차르 (스테이크)", region: "서울", orig: 59400, sale: 50000, perk: "시그니처 스테이크 제공 (16%)" },
+      { name: "콘래드 서울 제스트", region: "서울", orig: 160000, sale: 136000, perk: "여의도 대표 프리미엄 뷔페" },
+      { name: "하얏트 인천 파라다이스 마켓카페", region: "인천", orig: 99000, sale: 84150, perk: "영종도 호캉스 코스 추천" },
+      { name: "코트야드 메리어트 명동 모모카페", region: "서울", orig: 125000, sale: 110000, perk: "명동 접근성 좋은 연말 모임" },
+      { name: "르메르디앙 명동 라팔레트 파리", region: "서울", orig: 89000, sale: 80100, perk: "명동 데이트 무드" },
+      { name: "오크우드 인천 오크레스토랑", region: "인천", orig: 83000, sale: 74700, perk: "채끝 등심 제공" },
+      { name: "소노캄 고양 셰프스키친", region: "경기", orig: 79000, sale: 71100, perk: "고양 일산 가족 외식 추천" },
+      { name: "라이즈호텔 차르 (기본)", region: "서울", orig: 65000, sale: 58500, perk: "홍대 감성 다이닝" },
+      { name: "밀리토피아 호텔 다이닝100", region: "경기", orig: null, sale: null, perk: "디너 와인·생맥주 무제한 무료 / 런치 1만원" }
+    ];
+
+    const state = {
+      people: Number(localStorage.getItem("buffet_people") || 2),
+      coupon: localStorage.getItem("buffet_coupon") || "none",
+      region: localStorage.getItem("buffet_region") || "all",
+      sort: localStorage.getItem("buffet_sort") || "discount"
+    };
+
+    const peopleVal = document.getElementById("peopleVal");
+    const couponSelect = document.getElementById("couponSelect");
+    const sortSelect = document.getElementById("sortSelect");
+    const hotelGrid = document.getElementById("hotelGrid");
+    const countText = document.getElementById("countText");
+    const condText = document.getElementById("condText");
+
+    couponSelect.value = state.coupon;
+    sortSelect.value = state.sort;
+    document.querySelectorAll("#regionChips .chip").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.region === state.region);
+    });
+
+    function fmt(num) {
+      return num.toLocaleString("ko-KR") + "원";
+    }
+
+    function calcCouponDiscount(totalSale, couponType) {
+      if (couponType === "10k" && totalSale >= 70000) return 10000;
+      if (couponType === "5k" && totalSale >= 40000) return 5000;
+      if (couponType === "50p" && totalSale >= 40000) return Math.min(Math.floor(totalSale * 0.5), 20000);
+      return 0;
+    }
+
+    function render() {
+      peopleVal.textContent = state.people + "명";
+      const couponTextMap = {
+        none: "쿠폰 미적용",
+        "10k": "1만원 쿠폰",
+        "5k": "5천원 쿠폰",
+        "50p": "50% 쿠폰(최대 2만)"
+      };
+      condText.textContent = `${state.people}명 · ${couponTextMap[state.coupon]}`;
+
+      const filtered = HOTELS
+        .filter(h => state.region === "all" || h.region === state.region)
+        .map(h => {
+          if (!h.orig) {
+            return { ...h, discPct: 0, totalOrig: null, finalTotal: null, totalSave: 0 };
+          }
+          const totalOrig = h.orig * state.people;
+          const totalSale = h.sale * state.people;
+          const cDisc = calcCouponDiscount(totalSale, state.coupon);
+          const finalTotal = Math.max(0, totalSale - cDisc);
+          const totalSave = totalOrig - finalTotal;
+          const discPct = Math.round((1 - h.sale / h.orig) * 100);
+          return { ...h, discPct, totalOrig, finalTotal, totalSave, cDisc };
+        });
+
+      filtered.sort((a, b) => {
+        if (!a.finalTotal && b.finalTotal) return 1;
+        if (a.finalTotal && !b.finalTotal) return -1;
+        if (state.sort === "priceAsc") return (a.finalTotal || 0) - (b.finalTotal || 0);
+        if (state.sort === "saveDesc") return b.totalSave - a.totalSave;
+        return b.discPct - a.discPct;
+      });
+
+      countText.textContent = `총 ${filtered.length}곳`;
+      hotelGrid.innerHTML = filtered.map(h => {
+        if (!h.finalTotal) {
+          return `
+            <article class="card">
+              <div>
+                <div class="card-top">
+                  <span class="region">${h.region}</span>
+                  <span class="disc-pill">주류 무제한</span>
+                </div>
+                <h2 class="hotel-name">${h.name}</h2>
+                <div class="perk">${h.perk}</div>
+              </div>
+              <div class="price-box">
+                <div class="final-row">
+                  <span class="final-label">혜택</span>
+                  <span class="final-val" style="font-size:14px;">디너 와인·생맥주 무료</span>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+        return `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="region">${h.region}</span>
+                <span class="disc-pill">-${h.discPct}%</span>
+              </div>
+              <h2 class="hotel-name">${h.name}</h2>
+              <div class="perk">${h.perk}</div>
+            </div>
+            <div class="price-box">
+              <div class="price-row">
+                <span>${state.people}인 정가</span>
+                <span class="orig">${fmt(h.totalOrig)}</span>
+              </div>
+              <div class="final-row">
+                <span class="final-label">예상 결제액</span>
+                <span class="final-val">${fmt(h.finalTotal)}</span>
+              </div>
+              <div class="save-line">총 ${fmt(h.totalSave)} 절약${h.cDisc > 0 ? " (쿠폰 포함)" : ""}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("minusBtn").addEventListener("click", () => {
+      if (state.people > 1) {
+        state.people -= 1;
+        localStorage.setItem("buffet_people", String(state.people));
+        render();
+      }
+    });
+
+    document.getElementById("plusBtn").addEventListener("click", () => {
+      if (state.people < 12) {
+        state.people += 1;
+        localStorage.setItem("buffet_people", String(state.people));
+        render();
+      }
+    });
+
+    couponSelect.addEventListener("change", (e) => {
+      state.coupon = e.target.value;
+      localStorage.setItem("buffet_coupon", state.coupon);
+      render();
+    });
+
+    sortSelect.addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      localStorage.setItem("buffet_sort", state.sort);
+      render();
+    });
+
+    document.getElementById("regionChips").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      state.region = btn.dataset.region;
+      localStorage.setItem("buffet_region", state.region);
+      document.querySelectorAll("#regionChips .chip").forEach(b => b.classList.toggle("active", b === btn));
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
